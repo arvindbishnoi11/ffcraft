@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "includes": [
+    {
+      "path": "Assets"
+    }
+  ],
+  "CorePath": "C:\\Users\\ARVIND BISHNOI\\AppData\\Local\\Programs\\Craftland Studio\\resources\\LocalData\\Utilities\\UGCLanguage\\release",
+  "CompilerExecutable": "C:\\Users\\ARVIND BISHNOI\\AppData\\Local\\Programs\\Craftland Studio\\resources\\LocalData\\Utilities\\UGCLanguage\\release\\fccompile.exe"
+}
