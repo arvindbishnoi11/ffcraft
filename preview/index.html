@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Cursed Duel: 1v1 — JJK Arena Prototype</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="damage-vignette"></div>
+      <div id="domain-overlay"></div>
+      <div id="blind-overlay"></div>
+      <div id="floating-layer"></div>
+
+      <!-- MAIN / FIGHTER SELECT MENU -->
+      <section id="menu" class="screen">
+        <div class="menu-inner">
+          <div class="eyebrow">UNOFFICIAL FAN PROTOTYPE · FF CRAFTLAND CONCEPT</div>
+          <h1 class="logo">CURSED <span>DUEL</span> <em>1v1</em></h1>
+          <p class="subtitle">Jujutsu Awakening · Symmetric Shrine Arena · Best of 5 Headshot Duels</p>
+
+          <div class="section-label">SELECT YOUR SORCERER</div>
+          <div id="kit-cards" class="kit-cards"></div>
+
+          <div id="kit-detail" class="kit-detail"></div>
+
+          <div class="menu-options">
+            <label>
+              Opponent Kit
+              <select id="enemy-kit-select">
+                <option value="random">Random Sorcerer</option>
+                <option value="mirror">Mirror Match</option>
+                <option value="yuji">Yuji Itadori</option>
+                <option value="megumi">Megumi Fushiguro</option>
+                <option value="nobara">Nobara Kugisaki</option>
+                <option value="gojo">Satoru Gojo</option>
+                <option value="sukuna">Ryomen Sukuna</option>
+              </select>
+            </label>
+            <label>
+              Bot Grade
+              <select id="difficulty-select">
+                <option value="casual">Grade 3 · Casual</option>
+                <option value="pro" selected>Grade 1 · Pro</option>
+                <option value="special">Special Grade · Relentless</option>
+              </select>
+            </label>
+            <button id="start-btn" class="primary-btn">ENTER ARENA</button>
+          </div>
+
+          <div class="controls-hint">
+            <span><b>WASD</b> Move</span>
+            <span><b>Mouse</b> Aim · <b>LMB</b> Fire (AK)</span>
+            <span><b>Q</b> Skill 1</span>
+            <span><b>E</b> Skill 2</span>
+            <span><b>R</b> Domain / Ult (200 CE)</span>
+            <span><b>G / RMB</b> Gloo Wall</span>
+            <span><b>Space</b> Jump · <b>R</b> is Ult, <b>F</b> Reload</span>
+            <span><b>Esc</b> Pause</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- HUD -->
+      <section id="hud" class="hidden">
+        <div class="top-bar">
+          <div class="fighter-plate blue">
+            <div class="plate-name" id="hud-player-name">YOU</div>
+            <div class="plate-kit" id="hud-player-kit">Yuji</div>
+          </div>
+          <div class="score-center">
+            <div class="score-row">
+              <div id="p-dots" class="dots"></div>
+              <div class="round-info">
+                <div id="hud-timer" class="timer">2:00</div>
+                <div id="hud-round" class="round-label">ROUND 1 / 5</div>
+              </div>
+              <div id="e-dots" class="dots enemy"></div>
+            </div>
+          </div>
+          <div class="fighter-plate red">
+            <div class="plate-name" id="hud-enemy-name">OPPONENT</div>
+            <div class="plate-kit" id="hud-enemy-kit">Sukuna</div>
+          </div>
+        </div>
+
+        <div id="announcer" class="announcer"></div>
+        <div id="sub-announcer" class="sub-announcer"></div>
+        <div id="mark-indicator" class="mark-indicator hidden">NAIL MARKED — PRESS Q TO RESONATE</div>
+
+        <div id="crosshair" class="crosshair">
+          <i class="ch-t"></i><i class="ch-b"></i><i class="ch-l"></i><i class="ch-r"></i><i class="ch-dot"></i>
+        </div>
+        <div id="hitmarker" class="hitmarker">✕</div>
+
+        <div class="bottom-left">
+          <div class="hp-row">
+            <span class="hp-icon">✚</span>
+            <div class="bar hp-bar"><div id="hp-fill" class="fill"></div></div>
+            <span id="hp-text" class="bar-num">200</span>
+          </div>
+          <div class="ep-row">
+            <span class="ep-icon">CE</span>
+            <div class="bar ep-bar"><div id="ep-fill" class="fill"></div></div>
+            <span id="ep-text" class="bar-num">0 / 200</span>
+          </div>
+          <div class="status-tags" id="status-tags"></div>
+        </div>
+
+        <div class="bottom-center">
+          <button class="skill-slot" id="skill-q" data-slot="s1">
+            <span class="skill-key">Q</span>
+            <span class="skill-name">Skill 1</span>
+            <span class="skill-cd"></span>
+            <span class="skill-mask"></span>
+          </button>
+          <button class="skill-slot" id="skill-e" data-slot="s2">
+            <span class="skill-key">E</span>
+            <span class="skill-name">Skill 2</span>
+            <span class="skill-cd"></span>
+            <span class="skill-mask"></span>
+          </button>
+          <button class="skill-slot ult" id="skill-r" data-slot="ult">
+            <span class="skill-key">R</span>
+            <span class="skill-name">DOMAIN</span>
+            <span class="skill-cd">0%</span>
+            <span class="skill-mask"></span>
+          </button>
+          <button class="skill-slot gloo" id="skill-g" data-slot="gloo">
+            <span class="skill-key">G</span>
+            <span class="skill-name">Gloo ∞</span>
+            <span class="skill-cd"></span>
+            <span class="skill-mask"></span>
+          </button>
+        </div>
+
+        <div class="bottom-right">
+          <div class="weapon-name">AK47 · CURSED</div>
+          <div class="ammo"><span id="ammo-mag">30</span><span class="ammo-res">/ ∞</span></div>
+          <div class="reload-hint" id="reload-hint">F · RELOAD</div>
+        </div>
+
+        <button id="mute-btn" class="icon-btn" title="Toggle sound">🔊</button>
+        <button id="fallback-fire" class="fallback-fire hidden">FIRE</button>
+        <div id="lock-hint" class="lock-hint hidden">Drag on arena to aim · Hold <b>FIRE</b> / <b>Enter</b> / <b>Shift</b> to shoot</div>
+      </section>
+
+      <!-- PAUSE -->
+      <section id="pause" class="screen hidden">
+        <div class="dialog">
+          <h2>PAUSED</h2>
+          <p>Click resume to lock mouse and continue the duel.</p>
+          <button id="resume-btn" class="primary-btn">RESUME DUEL</button>
+          <button id="quit-btn" class="secondary-btn">CHANGE FIGHTER</button>
+        </div>
+      </section>
+
+      <!-- MATCH RESULT -->
+      <section id="result" class="screen hidden">
+        <div class="dialog result-dialog">
+          <div class="eyebrow" id="result-eyebrow">MATCH COMPLETE</div>
+          <h2 id="result-title">STRONGEST SORCERER</h2>
+          <div id="result-score" class="result-score">3 — 0</div>
+          <p id="result-summary"></p>
+          <div class="result-actions">
+            <button id="rematch-btn" class="primary-btn">PLAY AGAIN</button>
+            <button id="menu-btn" class="secondary-btn">CHANGE FIGHTER</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOUCH CONTROLS (shown on coarse pointers) -->
+      <div id="touch-controls" class="hidden">
+        <div id="joystick" class="joystick"><div id="joystick-knob"></div></div>
+        <div class="touch-actions">
+          <button data-touch="jump">JUMP</button>
+          <button data-touch="fire" class="touch-fire">FIRE</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
