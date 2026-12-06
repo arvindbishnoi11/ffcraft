@@ -18,6 +18,7 @@ duel meta — plus the polish expected of a top-rated 1v1 (symmetric arena, clea
 | `Docs/JJK-Cursed-Duel-1v1-Design.md` | Design bible — mode rules, settings values, 5 fighter kits, balance matrix, UI spec, legal notes |
 | `Docs/Studio-Build-Guide.md` | Step-by-step Craftland Studio (PC) build → publish → shareable map code |
 | `Docs/Power-Kits-Logic.md` | Server-authoritative implementation spec for all 5 kits (build order, EP economy, tuning knobs) |
+| `Docs/Research-Sources.md` | Official Garena/FF research with links — Craftland publish flow, JJK collab techniques, 1v1 meta |
 | `Docs/arena-blueprint.png` | Top-down arena construction plan (36 m × 56 m, mirrored) |
 | `Docs/map-keyart.png` | Original store key art (generated, no official assets) |
 | `Assets/Localization/key.csv` | `GAME_NAME` / `GAME_DESCRIPTION` filled (EN + PT/ES/ID/TH/HI) |
