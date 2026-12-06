@@ -17,6 +17,7 @@ duel meta — plus the polish expected of a top-rated 1v1 (symmetric arena, clea
 |---|---|
 | `Docs/JJK-Cursed-Duel-1v1-Design.md` | Design bible — mode rules, settings values, 5 fighter kits, balance matrix, UI spec, legal notes |
 | `Docs/Studio-Build-Guide.md` | Step-by-step Craftland Studio (PC) build → publish → shareable map code |
+| `Docs/Power-Kits-Logic.md` | Server-authoritative implementation spec for all 5 kits (build order, EP economy, tuning knobs) |
 | `Docs/arena-blueprint.png` | Top-down arena construction plan (36 m × 56 m, mirrored) |
 | `Docs/map-keyart.png` | Original store key art (generated, no official assets) |
 | `Assets/Localization/key.csv` | `GAME_NAME` / `GAME_DESCRIPTION` filled (EN + PT/ES/ID/TH/HI) |
@@ -39,3 +40,14 @@ duel meta — plus the polish expected of a top-rated 1v1 (symmetric arena, clea
 
 Fan project, provided as-is for educational Craftland development. Free Fire game content and trademarks
 remain the property of their respective owners.
+
+## Project status (honest)
+
+| Layer | State |
+|---|---|
+| Design, settings values, arena blueprint, key art, localization | ✅ Done |
+| FC/ECA power-kit sources | 📐 Specified (`Power-Kits-Logic.md`) — to be implemented & compile-validated in Studio |
+| Scene / walls / dais / torii, spawn team-lock, UI & asset registration | ⏳ Studio-side only (see Build Guide §3–§10) |
+| FC compile / Build = 0 errors / Publish / map code | ⏳ Requires Craftland Studio on your PC |
+
+Opening this repo in Craftland Studio works (valid project), but the playable map is finished **inside Studio**, following the build guide — then share the map code here.
