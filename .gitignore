@@ -3,3 +3,5 @@ Cache/
 Libraries/
 Temp/
 *.lock
+node_modules/
+preview/dist/

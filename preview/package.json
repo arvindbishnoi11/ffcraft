@@ -1,0 +1,19 @@
+{
+  "name": "cursed-duel-1v1-preview",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Playable 3D prototype of Cursed Duel: 1v1 (JJK-inspired FF Craftland arena)",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "test": "node test/simulate.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 5173"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

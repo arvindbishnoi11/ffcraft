@@ -67,7 +67,7 @@ editor-owned files; do not hand-edit):
 | `limited_ammo` | **false** | Unlimited ammo (top-1v1 standard) |
 | `max_hp` | **200** | FF fullcustom default |
 | `max_ep` | **200** | = **Cursed Energy** pool |
-| `start_ep` | **0** | Earn energy by fighting |
+| `start_ep` | **60** | Playtested head start (+7/s Cursed Flow + hits → Domain in ~10–14 s) |
 | `auto_healing` | **false** | Duels stay decisive |
 | `damage` / `damaged` | **100 / 100** | Neutral |
 | `move_speed` | **110** | Slightly above baseline for arena pace |

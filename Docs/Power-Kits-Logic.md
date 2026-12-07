@@ -76,13 +76,18 @@ Common EP costs (final, per round): S1 = free · S2 = free · **Ultimate require
 
 ## 5. Tuning knobs (edit variables, not code)
 
-| Knob | File/place | v1.0 value |
+| Knob | File/place | v1.1 value (playtested in `preview/`) |
 |---|---|---|
-| All damage numbers | one FC graph `KitBalance` | see table above |
-| Cooldowns | same | 8–16 s / ult gated by EP |
-| EP per hit dealt/taken | event graphs | 12 / 4 |
+| All damage numbers | one FC graph `KitBalance` | see table above (Sukuna Shrine 10 m radius in prototype) |
+| Cooldowns | same | 8–18 s / ult gated by EP |
+| Starting EP per round | `PlayerSetting.start_ep` / round reset | **60** (was 0 — 0 rarely reached 200 before a 200 HP kill) |
+| Cursed Flow passive EP/s | fixed-update graph | **+7 / s** while round live & alive |
+| EP per hit dealt / taken | event graphs | **+20 / +10** (DoT ticks +2–3) — charges Domain in ~10–14 s active fight |
 | Ultimate EP requirement | `KitBalance` | 200 |
-| Burn tick (Yuji S2) | kit graph | 8 × 3 |
+| Burn tick (Yuji S2) | kit graph | 4 × 6 ticks over 3 s (= 8/s × 3 s = 24) |
+
+> **Playtest note:** these numbers are verified by `preview/test/simulate.mjs` (57 assertions; 60+ AI-vs-AI rounds and
+> 50+ Domains cast per run). Earlier v1.0 numbers (`start_ep=0`, 12/4 EP) produced ~5 s gunfights where Domains almost never charged (0–1 per run).
 
 ## 6. Studio build order (fastest correct path)
 
